@@ -1,5 +1,66 @@
 # @vendoai/core
 
+## 0.5.0
+
+### Minor Changes
+
+- cbffc9e: Freeze the knowledge contract: `KnowledgeAdapter` seam with declared capability postures, chunker/embedder interfaces (local-engine internals), the `vendo/knowledge-hash@1` doc-hash manifest schema, and a posture-adaptive conformance kit with an in-memory stub adapter.
+- da9d4a9: Draft the knowledge wire protocol (`vendo/knowledge-wire@1`): the HTTP profile of the `KnowledgeAdapter` contract — mount-relative endpoint paths, request/response schemas, the standard error envelope with its status table, and pure error-mapping helpers — plus two new behavioral conformance cases (fetch-side visibility, real limit truncation).
+- f5fbb4b: Make the MCP door presentable: per-surface tool menus, human tool titles, and
+  risk-derived MCP annotations.
+
+  Hosts curate what each surface offers from `.vendo/overrides.json`'s new
+  `surfaces` block (`agent` and `mcp`, a closed key set so a misspelled surface
+  fails loudly at parse). `ActionsRegistry.surfaceMenu()` resolves it: the
+  authored list wins, an absent `agent` menu is unrestricted, and an absent `mcp`
+  menu falls back to every merged, enabled tool whose `audience` is `end-user` or
+  unset. Menus are curation, not security: the guard, `disabled`, and audience
+  exclusions are untouched, an off-menu call returns the same not-found an unknown
+  tool returns, and a menu entry naming a missing or disabled tool warns once and
+  is skipped rather than taking the host down. Vendo's own `vendo_*` runtime tools
+  are never curated away on either surface.
+
+  `ToolDescriptor` and `ToolOverride` gain an optional `title`: the short human
+  label for surfaces people read. `vendo sync`'s AI enrichment proposes one per
+  tool (presentation, so it is exempt from the restrictive-only clamp and carried
+  across structural syncs); `.vendo/overrides.json` corrects it. The door emits it
+  in both standard MCP places (top-level `title` and `annotations.title`), and
+  approval cards prefer it over the prettified tool id, behind an in-code
+  `ToolMeta.label`.
+
+  **Upgrade note.** Every tool the door lists now carries `annotations`
+  unconditionally, including for hosts with no `surfaces` block. That means a
+  `read` tool asserts `readOnlyHint: true` to clients, and some MCP clients use
+  that hint to skip their own confirmation prompt for read calls. Nothing changes
+  server-side: Vendo's guard, policy, approvals, and audit decide exactly what
+  they decided before, and annotations are hints the spec says clients may
+  ignore. If you have a `read`-labelled tool that is not actually side-effect
+  free, correct its `risk` in `.vendo/overrides.json` — that label was already
+  driving your policy.
+
+  Every tool the door lists now also carries `annotations` derived from its risk
+  label (`read` → `readOnlyHint`, `destructive` → `destructiveHint`), and the door
+  serves a themed, script-free, unauthenticated connect page at `{mount}/connect`
+  with the MCP URL and per-client setup steps for Claude, ChatGPT, and Cursor.
+  demo-bank ships a curated twelve-tool menu as the worked example.
+
+- 221b851: Vendo Cloud meter refusals (pricing v3 §5: HTTP 402, stable code
+  `meter-exhausted`, structured body) now surface honestly everywhere the OSS
+  client can meet them — with no client-side entitlement checks; the refusal
+  body stays the only source of truth. Core gains `parseMeterExhausted` /
+  `formatMeterExhausted` / `meterExhaustedFromError`: one crafted sentence
+  naming the meter, the usage figures and reset date, and the two exits
+  (upgrade / BYO). The Cloud adapters (hosted store, sandbox, connections,
+  apps) render that sentence on their existing 402 → cloud-required mapping
+  with the structured fields preserved on `detail`; the agent recognizes the
+  gateway's 402 refusal on the safe stream-error rail so the thread banner
+  ends the turn with it; the CLI prints the same single line instead of a raw
+  error dump, and doctor's existing live-turn check surfaces safe
+  Vendo-prefixed error frames verbatim. Scheduler-refused automation runs
+  already read back as failed runs — the blocked reason and code now have
+  test-pinned rendering in run history.
+- d1364b6: Chrome wave: split-view workspace with morphing stage, compact embeds, staged blur, stage pinning (host onPin seam), AutomationCard, ConnectCard lifecycle states, landing composer, docked new-reply banner, streaming skeletons, WorkingRibbon, connect-dock resilience, ApprovalSheet fixes, approvals-decided resume event, and eventOutcomeLabel stream-part semantics.
+
 ## 0.4.8
 
 ## 0.4.7

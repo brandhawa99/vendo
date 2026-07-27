@@ -1,5 +1,18 @@
 # @vendoai/automations
 
+## 0.5.0
+
+### Patch Changes
+
+- Updated dependencies [cbffc9e]
+- Updated dependencies [da9d4a9]
+- Updated dependencies [f5fbb4b]
+- Updated dependencies [221b851]
+- Updated dependencies [f95feb7]
+- Updated dependencies [d1364b6]
+  - @vendoai/core@0.5.0
+  - @vendoai/apps@0.5.0
+
 ## 0.4.8
 
 ### Patch Changes

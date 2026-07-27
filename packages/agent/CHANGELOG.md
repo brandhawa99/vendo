@@ -1,5 +1,35 @@
 # @vendoai/agent
 
+## 0.5.0
+
+### Minor Changes
+
+- f95feb7: Runtime/generation wave: `apps.pipeline` threading through createVendo, `agent.instructions` host-voice seam, per-instance judge model binding (bindVendoModelSlots — the process-level slot registry is gone; `Judge.model` is now part of the guard's Judge contract), island-scoped repair + concurrent tier-0 paint lane with a monotonic partial gate, region-parallel assembly compiling the production inline-reference dialect, smoke-render environment failures skipping instead of failing apps, no-emoji contract rules, and per-lane generation logging (onTiming/onPipeline wired to the operator console).
+
+### Patch Changes
+
+- 221b851: Vendo Cloud meter refusals (pricing v3 §5: HTTP 402, stable code
+  `meter-exhausted`, structured body) now surface honestly everywhere the OSS
+  client can meet them — with no client-side entitlement checks; the refusal
+  body stays the only source of truth. Core gains `parseMeterExhausted` /
+  `formatMeterExhausted` / `meterExhaustedFromError`: one crafted sentence
+  naming the meter, the usage figures and reset date, and the two exits
+  (upgrade / BYO). The Cloud adapters (hosted store, sandbox, connections,
+  apps) render that sentence on their existing 402 → cloud-required mapping
+  with the structured fields preserved on `detail`; the agent recognizes the
+  gateway's 402 refusal on the safe stream-error rail so the thread banner
+  ends the turn with it; the CLI prints the same single line instead of a raw
+  error dump, and doctor's existing live-turn check surfaces safe
+  Vendo-prefixed error frames verbatim. Scheduler-refused automation runs
+  already read back as failed runs — the blocked reason and code now have
+  test-pinned rendering in run history.
+- Updated dependencies [cbffc9e]
+- Updated dependencies [da9d4a9]
+- Updated dependencies [f5fbb4b]
+- Updated dependencies [221b851]
+- Updated dependencies [d1364b6]
+  - @vendoai/core@0.5.0
+
 ## 0.4.8
 
 ### Patch Changes
